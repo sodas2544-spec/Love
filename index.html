@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>การ์ดบอกรัก</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #ffe4ec, #fff5f8);
+      padding: 20px;
+      color: #3b1c26;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(219, 39, 119, 0.14);
+      text-align: center;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.5rem; color: #be185d; }
+    p { margin: 8px 0; line-height: 1.55; }
+    .btn-row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; position: relative; min-height: 46px; }
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #yesBtn { background: #e11d48; color: #fff; }
+    #noBtn { background: #f3f4f6; color: #374151; position: relative; }
+    .box {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #fbcfe8;
+      text-align: left;
+    }
+    label { display: block; font-size: 0.85rem; margin-top: 10px; font-weight: 600; }
+    input, textarea {
+      width: 100%;
+      margin-top: 4px;
+      padding: 8px 10px;
+      border: 1px solid #f9a8d4;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+    #qrArea { margin-top: 14px; text-align: center; }
+    #resultMsg { margin-top: 14px; font-weight: 700; color: #be185d; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="titleText">ถึงคนพิเศษ ❤️</h1>
+    <p id="msgText">อยู่ด้วยกันแบบนี้ไปนาน ๆ นะ รักที่สุดเลย</p>
+    <p id="fromText" style="font-size:0.9rem;color:#831843;">จาก เค้าเอง</p>
+
+    <div class="btn-row">
+      <button id="yesBtn">รักที่สุด ❤️</button>
+      <button id="noBtn">ไม่รัก 😜</button>
+    </div>
+    <div id="resultMsg"></div>
+
+    <div class="box">
+      <strong>ปรับข้อความและสร้าง QR Code</strong>
+      <label>ชื่อแฟน</label>
+      <input id="toInput" value="คนพิเศษ" />
+      <label>ข้อความบอกรัก</label>
+      <textarea id="msgInput" rows="2">อยู่ด้วยกันแบบนี้ไปนาน ๆ นะ รักที่สุดเลย</textarea>
+      <label>ชื่อผู้ส่ง</label>
+      <input id="fromInput" value="เค้าเอง" />
+      <div class="btn-row">
+        <button id="genBtn" style="background:#db2777;color:#fff;width:100%;">อัปเดตการ์ด + สร้าง QR</button>
+      </div>
+      <div id="qrArea"></div>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const resultMsg = document.getElementById("resultMsg");
+
+    function dodge() {
+      const x = (Math.random() - 0.5) * 180;
+      const y = (Math.random() - 0.5) * 90;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    noBtn.addEventListener("mouseenter", dodge);
+    noBtn.addEventListener("click", dodge);
+    yesBtn.addEventListener("click", () => {
+      resultMsg.textContent = "เย้! รักเหมือนกันนะ ❤️";
+    });
+
+    function updateCardAndQR() {
+      const to = document.getElementById("toInput").value.trim() || "คนพิเศษ";
+      const msg = document.getElementById("msgInput").value.trim() || "รักนะ";
+      const from = document.getElementById("fromInput").value.trim() || "เค้าเอง";
+
+      document.getElementById("titleText").textContent = `ถึง ${to} ❤️`;
+      document.getElementById("msgText").textContent = msg;
+      document.getElementById("fromText").textContent = `จาก ${from}`;
+
+      const payload = encodeURIComponent(`ถึง ${to}: ${msg} (จาก ${from})`);
+      const qrUrl = `https://quickchart.io/qr?size=180&text=${payload}`;
+      document.getElementById("qrArea").innerHTML = `<img src="${qrUrl}" alt="QR Code" />`;
+    }
+
+    document.getElementById("genBtn").addEventListener("click", updateCardAndQR);
+    updateCardAndQR();
+  </script>
+</body>
+</html>
